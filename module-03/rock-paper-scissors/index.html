@@ -52,7 +52,18 @@
       resultDisplay.textContent = '';
       messageDisplay.textContent = 'Please enter rock, paper, or scissors!';
     } else {
-      // good: win check 
+      if (playerOneChoiceStr === playerTwoChoiceStr) {
+        tieGamesCountNum++;
+        tieGamesDisplay.textContent = `Tie games: ${tieGamesCountNum}`;
+        resultDisplay.textContent = 'Tie game!';
+        playerOneWinsDisplay.textContent = `Player 1 victories: ${playerOneWinsCountNum}`;
+        playerTwoWinsDisplay.textContent = `Player 2 victories: ${playerTwoWinsCountNum}`;
+        messageDisplay.textContent = '';
+      } else if ((playerOneChoiceStr === 'rock' && playerTwoChoiceStr === 'scissors') || (playerOneChoiceStr === 'paper' && playerTwoChoiceStr === 'rock') || (playerOneChoiceStr === 'scissors' && playerTwoChoiceStr === 'paper')) {
+        // Player 1 wins
+      } else {
+        // Player 2 wins
+      }
     }
     
     })
