@@ -46,9 +46,11 @@
     // player two: valid = exactly 'rock', 'paper' or 'scissors' | raw check: none (empty isn't one of the three) | number check: none (text, no Number())
 
     if (playerOneChoiceStr !== 'rock' && playerOneChoiceStr !== 'paper' && playerOneChoiceStr !== 'scissors') {
-      // bad: Player 1
+      resultDisplay.textContent = '';
+      messageDisplay.textContent = 'Please enter rock, paper, or scissors!';
     } else if (playerTwoChoiceStr !== 'rock' && playerTwoChoiceStr !== 'paper' && playerTwoChoiceStr !== 'scissors') {
-      // bad: Player 2
+      resultDisplay.textContent = '';
+      messageDisplay.textContent = 'Please enter rock, paper, or scissors!';
     } else {
       // good: win check 
     }
