@@ -60,9 +60,19 @@
         playerTwoWinsDisplay.textContent = `Player 2 victories: ${playerTwoWinsCountNum}`;
         messageDisplay.textContent = '';
       } else if ((playerOneChoiceStr === 'rock' && playerTwoChoiceStr === 'scissors') || (playerOneChoiceStr === 'paper' && playerTwoChoiceStr === 'rock') || (playerOneChoiceStr === 'scissors' && playerTwoChoiceStr === 'paper')) {
-        // Player 1 wins
+        playerOneWinsCountNum++
+        playerOneWinsDisplay.textContent = `Player 1 victories: ${playerOneWinsCountNum}`;
+        playerTwoWinsDisplay.textContent = `Player 2 victories: ${playerTwoWinsCountNum}`;
+        tieGamesDisplay.textContent = `Tie games: ${tieGamesCountNum}`;
+        messageDisplay.textContent = '';
+        resultDisplay.textContent = 'Player 1 wins!'
       } else {
-        // Player 2 wins
+        playerTwoWinsCountNum++
+        playerOneWinsDisplay.textContent = `Player 1 victories: ${playerOneWinsCountNum}`;
+        playerTwoWinsDisplay.textContent = `Player 2 victories: ${playerTwoWinsCountNum}`;
+        tieGamesDisplay.textContent = `Tie games: ${tieGamesCountNum}`;
+        messageDisplay.textContent = '';
+        resultDisplay.textContent = 'Player 2 wins!'
       }
     }
     
