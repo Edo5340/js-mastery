@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+
+  </style>
+</head>
+<body>
+  <label for="temp-inp">Enter Temperature: </label>
+  <input type="number" id="temp-inp">
+  <button id="fahr-to-cel-btn">F to C</button>
+  <button id="cel-to-fahr-btn">C to F</button>
+  <p id="temp-disp"></p>
+  <script>
+    const tempInput = document.getElementById('temp-inp');
+    const fahrToCelButton = document.getElementById('fahr-to-cel-btn');
+    const celToFahrButton = document.getElementById('cel-to-fahr-btn');
+    const tempDisplay = document.getElementById('temp-disp');
+    const validationMessage = 'Please enter a valid number!'
+    
+
+    fahrToCelButton.addEventListener('click', function() {
+      const fahrNum = Number(tempInput.value);
+      const celNum = Number(tempInput.value);
+      const fahrToCelConvNum = (fahrNum - 32) * 5 / 9;
+      const celToFahrConvNum = celNum * 9 / 5 + 32;
+
+      if (tempInput.value === '' || isNaN(fahrToCelNum) || isNaN(celToFahrNum)) {
+        tempDisplay.textContent = validationMessage;
+      } else {
+        tempDisplay.textContent = `${fahrNum}°F is ${fahrToCelConvNum}°C!`
+      }}
+    )
+    
+  </script>
+</body>
+</html>
