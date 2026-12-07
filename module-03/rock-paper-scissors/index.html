@@ -1,82 +1,97 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rock-Paper-Scissors</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rock-Paper-Scissors</title>
 
-  <style>
+    <style></style>
+  </head>
+  <body>
+    <article class="rock-paper-scissors">
+      <label for="player-one-inp">Player 1 choice: </label>
+      <input type="text" id="player-one-inp" />
+      <label for="player-two-inp">Player 2 choice: </label>
+      <input type="text" id="player-two-inp" />
+      <button id="play-btn">Play</button>
+      <p id="result-disp"></p>
+      <p id="player-one-wins-disp"></p>
+      <p id="player-two-wins-disp"></p>
+      <p id="tie-games-disp"></p>
+      <p id="message-disp"></p>
+    </article>
 
-  </style>
-</head>
-<body>
-  <article class="rock-paper-scissors">
-    <label for="player-one-inp">Player 1 choice: </label>
-    <input type="text" id="player-one-inp">
-    <label for="player-two-inp">Player 2 choice: </label>
-    <input type="text" id="player-two-inp">
-    <button id="play-btn">Play</button>
-    <p id="result-disp"></p>
-    <p id="player-one-wins-disp"></p>
-    <p id="player-two-wins-disp"></p>
-    <p id="tie-games-disp"></p>
-    <p id="message-disp"></p>
-  </article>
+    <script>
+      const playerOneInput = document.getElementById("player-one-inp");
+      const playerTwoInput = document.getElementById("player-two-inp");
+      const playButton = document.getElementById("play-btn");
+      const resultDisplay = document.getElementById("result-disp");
+      const playerOneWinsDisplay = document.getElementById(
+        "player-one-wins-disp",
+      );
+      const playerTwoWinsDisplay = document.getElementById(
+        "player-two-wins-disp",
+      );
+      const tieGamesDisplay = document.getElementById("tie-games-disp");
+      const messageDisplay = document.getElementById("message-disp");
 
-  <script>
-    const playerOneInput = document.getElementById('player-one-inp');
-    const playerTwoInput = document.getElementById('player-two-inp');
-    const playButton = document.getElementById('play-btn');
-    const resultDisplay = document.getElementById('result-disp');
-    const playerOneWinsDisplay = document.getElementById('player-one-wins-disp');
-    const playerTwoWinsDisplay = document.getElementById('player-two-wins-disp');
-    const tieGamesDisplay = document.getElementById('tie-games-disp');
-    const messageDisplay = document.getElementById('message-disp');
+      let playerOneWinsCountNum = 0;
+      let playerTwoWinsCountNum = 0;
+      let tieGamesCountNum = 0;
 
-    let playerOneWinsCountNum = 0;
-    let playerTwoWinsCountNum = 0;
-    let tieGamesCountNum = 0;
+      playButton.addEventListener("click", function () {
+        const playerOneChoiceStr = playerOneInput.value;
+        const playerTwoChoiceStr = playerTwoInput.value;
 
-    playButton.addEventListener('click', function() {
-      const playerOneChoiceStr = playerOneInput.value;
-      const playerTwoChoiceStr = playerTwoInput.value;
+        // player one: valid = exactly 'rock', 'paper' or 'scissors' | raw check: none (empty isn't one of the three) | number check: none (text, no Number())
 
-    // player one: valid = exactly 'rock', 'paper' or 'scissors' | raw check: none (empty isn't one of the three) | number check: none (text, no Number())
+        // player two: valid = exactly 'rock', 'paper' or 'scissors' | raw check: none (empty isn't one of the three) | number check: none (text, no Number())
 
-    // player two: valid = exactly 'rock', 'paper' or 'scissors' | raw check: none (empty isn't one of the three) | number check: none (text, no Number())
-
-    if (playerOneChoiceStr !== 'rock' && playerOneChoiceStr !== 'paper' && playerOneChoiceStr !== 'scissors') {
-      resultDisplay.textContent = '';
-      messageDisplay.textContent = 'Please enter rock, paper, or scissors!';
-    } else if (playerTwoChoiceStr !== 'rock' && playerTwoChoiceStr !== 'paper' && playerTwoChoiceStr !== 'scissors') {
-      resultDisplay.textContent = '';
-      messageDisplay.textContent = 'Please enter rock, paper, or scissors!';
-    } else {
-      if (playerOneChoiceStr === playerTwoChoiceStr) {
-        tieGamesCountNum++;
-        tieGamesDisplay.textContent = `Tie games: ${tieGamesCountNum}`;
-        resultDisplay.textContent = 'Tie game!';
-        playerOneWinsDisplay.textContent = `Player 1 victories: ${playerOneWinsCountNum}`;
-        playerTwoWinsDisplay.textContent = `Player 2 victories: ${playerTwoWinsCountNum}`;
-        messageDisplay.textContent = '';
-      } else if ((playerOneChoiceStr === 'rock' && playerTwoChoiceStr === 'scissors') || (playerOneChoiceStr === 'paper' && playerTwoChoiceStr === 'rock') || (playerOneChoiceStr === 'scissors' && playerTwoChoiceStr === 'paper')) {
-        playerOneWinsCountNum++
-        playerOneWinsDisplay.textContent = `Player 1 victories: ${playerOneWinsCountNum}`;
-        playerTwoWinsDisplay.textContent = `Player 2 victories: ${playerTwoWinsCountNum}`;
-        tieGamesDisplay.textContent = `Tie games: ${tieGamesCountNum}`;
-        messageDisplay.textContent = '';
-        resultDisplay.textContent = 'Player 1 wins!'
-      } else {
-        playerTwoWinsCountNum++
-        playerOneWinsDisplay.textContent = `Player 1 victories: ${playerOneWinsCountNum}`;
-        playerTwoWinsDisplay.textContent = `Player 2 victories: ${playerTwoWinsCountNum}`;
-        tieGamesDisplay.textContent = `Tie games: ${tieGamesCountNum}`;
-        messageDisplay.textContent = '';
-        resultDisplay.textContent = 'Player 2 wins!'
-      }
-    }
-    
-    })
-  </script>
-</body>
+        if (
+          playerOneChoiceStr !== "rock" &&
+          playerOneChoiceStr !== "paper" &&
+          playerOneChoiceStr !== "scissors"
+        ) {
+          resultDisplay.textContent = "";
+          messageDisplay.textContent = "Please enter rock, paper, or scissors!";
+        } else if (
+          playerTwoChoiceStr !== "rock" &&
+          playerTwoChoiceStr !== "paper" &&
+          playerTwoChoiceStr !== "scissors"
+        ) {
+          resultDisplay.textContent = "";
+          messageDisplay.textContent = "Please enter rock, paper, or scissors!";
+        } else {
+          if (playerOneChoiceStr === playerTwoChoiceStr) {
+            tieGamesCountNum++;
+            tieGamesDisplay.textContent = `Tie games: ${tieGamesCountNum}`;
+            resultDisplay.textContent = "Tie game!";
+            playerOneWinsDisplay.textContent = `Player 1 victories: ${playerOneWinsCountNum}`;
+            playerTwoWinsDisplay.textContent = `Player 2 victories: ${playerTwoWinsCountNum}`;
+            messageDisplay.textContent = "";
+          } else if (
+            (playerOneChoiceStr === "rock" &&
+              playerTwoChoiceStr === "scissors") ||
+            (playerOneChoiceStr === "paper" && playerTwoChoiceStr === "rock") ||
+            (playerOneChoiceStr === "scissors" &&
+              playerTwoChoiceStr === "paper")
+          ) {
+            playerOneWinsCountNum++;
+            playerOneWinsDisplay.textContent = `Player 1 victories: ${playerOneWinsCountNum}`;
+            playerTwoWinsDisplay.textContent = `Player 2 victories: ${playerTwoWinsCountNum}`;
+            tieGamesDisplay.textContent = `Tie games: ${tieGamesCountNum}`;
+            messageDisplay.textContent = "";
+            resultDisplay.textContent = "Player 1 wins!";
+          } else {
+            playerTwoWinsCountNum++;
+            playerOneWinsDisplay.textContent = `Player 1 victories: ${playerOneWinsCountNum}`;
+            playerTwoWinsDisplay.textContent = `Player 2 victories: ${playerTwoWinsCountNum}`;
+            tieGamesDisplay.textContent = `Tie games: ${tieGamesCountNum}`;
+            messageDisplay.textContent = "";
+            resultDisplay.textContent = "Player 2 wins!";
+          }
+        }
+      });
+    </script>
+  </body>
 </html>
