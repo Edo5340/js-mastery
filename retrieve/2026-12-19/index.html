@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style></style>
+</head>
+<body>
+  <label for="playerone-inp">Player 1: </label>
+  <input type="text" id="playerone-inp">
+  <label for="playertwo-inp">Player 2: </label>
+  <input type="text" id="playertwo-inp">
+  <button id="btn">Play</button>
+  <p id="results-disp"></p>
+  <p id="message-disp"></p>
+  
+  <script>
+    const playerOneInput = document.getElementById('playerone-inp');
+    const playerTwoInput = document.getElementById('playertwo-inp');
+    const playButton = document.getElementById('btn');
+    const resultsDisplay = document.getElementById('results-disp');
+    const messageDisplay = document.getElementById('message-disp');
+    let playerOneWinsCountedNum = 0;
+    let playerTwoWinsCountedNum = 0;
+    let tieGames = 0;
+
+    playButton.addEventListener('click', function() {
+      const playerOneWinsMessage = 'Player 1 wins!';
+      const playerTwoWinsMessage = 'Player 2 wins!';
+
+      if (playerOneInput !== 'rock' || playerOneInput !== 'paper' || playerOneInput !== 'scissors') {
+        messageDisplay.textContent = 'Please enter rock, paper, or scissors!';
+      } else if (playerTwoInput !== 'rock' || playerTwoInput !== 'paper' || playerTwoInput !== 'scissors') {
+        messageDisplay.textContent = 'Please enter rock, paper, or scissors!';
+      } else ( )
+
+    })
+  </script>
+</body>
+</html>
