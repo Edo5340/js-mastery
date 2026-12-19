@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shipping Cost Calculator</title>
+  <style></style>
+</head>
+<body>
+<label for="subtotal-inp">Subtotal: </label>
+<input type="number" id="subtotal-inp">
+<label for="weight-inp">Weight: </label>
+<input type="number" id="weight-inp">
+<button id="calc-btn">Calculate</button>
+<p id="shipping-cost-disp"></p>
+<p id="order-total-disp"></p>
+<p id="validation-disp"></p>
+
+  <script>
+    const subtotalInput = document.getElementById('subtotal-inp');
+    const weightInput = document.getElementById('weight-inp');
+    const calcButton = document.getElementById('calc-btn');
+    const shippingCostDisplay = document.getElementById('shipping-cost-disp');
+    const orderTotalDisplay = document.getElementById('order-total-disp');
+    const validationDisplay = document.getElementById('validation-disp');
+  </script>
+</body>
+</html>
