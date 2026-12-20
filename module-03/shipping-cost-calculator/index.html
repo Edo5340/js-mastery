@@ -36,6 +36,23 @@
         validationDisplay.textContent = 'Please enter a subtotal of at least $0.01 and a weight of more than 0 lbs.';
       } else {
         validationDisplay.textContent = '';
+        if (weightConvNum > 50) {
+          orderTotalDisplay.textContent = '';
+          shippingCostDisplay.textContent = 'Over 50 lbs ships by freight. Call for a quote.';
+        } else if (subtotalConvNum >= 100) {
+          orderTotalDisplay.textContent = `Order total: $${subtotalConvNum.toFixed(2)}`
+          shippingCostDisplay.textContent = 'Shipping: FREE';
+        } else if (weightConvNum <= 1) {
+          const shippingCostCalc = 5;
+           const orderTotalCalc = subtotalConvNum + shippingCostCalc;
+            orderTotalDisplay.textContent = `Order total: $${orderTotalCalc.toFixed(2)}`
+          shippingCostDisplay.textContent = `Shipping: $${shippingCostCalc.toFixed(2)}`;
+        } else if (weightConvNum <= 10) {
+          validationDisplay.textContent = '';
+          shippingCostDisplay.textContent = 'Shipping: $9.50';
+        } else {
+
+        }
       }
     })
   </script>
