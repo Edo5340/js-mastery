@@ -23,6 +23,21 @@
     const shippingCostDisplay = document.getElementById('shipping-cost-disp');
     const orderTotalDisplay = document.getElementById('order-total-disp');
     const validationDisplay = document.getElementById('validation-disp');
+
+    calcButton.addEventListener('click', function() {
+      const subtotalConvNum = Number(subtotalInput.value);
+      const weightConvNum = Number(weightInput.value);
+      // subtotal: valid = 0.01 or more | raw check: none (empty → 0, caught by < 0.01) | number check: < 0.01 || isNaN(subtotalConvNum)
+      // weight: valid = more than 0 | raw check: none (empty → 0, caught by <= 0) | number check: <= 0 || isNaN(weightConvNum)
+
+      if (subtotalConvNum < 0.01 || isNaN(subtotalConvNum) || weightConvNum <= 0 || isNaN(weightConvNum)) {
+        orderTotalDisplay.textContent = '';
+        shippingCostDisplay.textContent = '';
+        validationDisplay.textContent = 'Please enter a subtotal of at least $0.01 and a weight of more than 0 lbs.';
+      } else {
+        validationDisplay.textContent = '';
+      }
+    })
   </script>
 </body>
 </html>
