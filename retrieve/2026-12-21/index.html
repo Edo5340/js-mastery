@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Retrieve: Labor Estimator</title>
+</head>
+<body>
+  <label for="hours-inp">Hours: </label>
+  <input type="number" id="hours-inp">
+  <label for="rate-inp">Rate ($ per hour): </label>
+  <input type="number" id="rate-inp">
+  <button id="calc-btn">Calculate</button>
+  <p id="labor-total-disp"></p>
+  <p id="validation-disp"></p>
+
+  <script>
+    const hoursInput = document.getElementById('hours-inp');
+    const rateInput = document.getElementById('rate-inp');
+    const calcButton = document.getElementById('calc-btn');
+    const laborTotalDisplay = document.getElementById('labor-total-disp');
+    const validationDisplay = document.getElementById('validation-disp');
+
+    calcButton.addEventListener('click', function() {
+      const hoursConvNum = Number(hoursInput.value);
+      const rateConvNum = Number(rateInput.value);
+
+      if (hoursConvNum <= 0 || isNaN(hoursConvNum) || rateConvNum <= 0 || isNaN(rateConvNum)) {
+        laborTotalDisplay.textContent = '';
+        validationDisplay.textContent = 'Please enter hours and a rate that are both more than 0.';
+      } else {
+        validationDisplay.textContent = '';
+        const laborTotalCalc = hoursConvNum * rateConvNum;
+        laborTotalDisplay.textContent = `Labor total: $${laborTotalCalc.toFixed(2)}`;
+      }
+    });
+
+  </script>
+</body>
+</html>
