@@ -18,6 +18,17 @@
     const calcButton = document.getElementById('calc-btn');
     const gradeDisplay = document.getElementById('grade-disp');
     const validationDisplay = document.getElementById('validation-disp');
+
+    calcButton.addEventListener('click', function() {
+      const scoreConvNum = Number(scoreInput.value);
+
+      // score: valid = 0 to 100 | raw check: === '' | number check: < 0 || > 100
+
+      if (scoreInput.value === '') {
+        gradeDisplay.textContent = '';
+        validationDisplay.textContent = "Please enter a number."
+      }
+    })
   </script>
 </body>
 </html>
