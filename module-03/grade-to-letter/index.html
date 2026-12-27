@@ -30,6 +30,19 @@
       } else if (scoreConvNum < 0 || scoreConvNum > 100) {
         gradeDisplay.textContent = '';
         validationDisplay.textContent = 'Please enter a number between 0 and 100.'
+      } else {
+        validationDisplay.textContent = '';
+        if (scoreConvNum >= 90) {
+          gradeDisplay.textContent = 'Grade: A';
+        } else if (scoreConvNum >= 80) {
+          gradeDisplay.textContent = 'Grade: B';
+        } else if (scoreConvNum >= 70) {
+          gradeDisplay.textContent = 'Grade: C';
+        } else if (scoreConvNum >= 60) {
+          gradeDisplay.textContent = 'Grade: D';
+        } else {
+          gradeDisplay.textContent = 'Grade: F';
+        }
       }
     })
   </script>
