@@ -27,6 +27,9 @@
       if (scoreInput.value === '') {
         gradeDisplay.textContent = '';
         validationDisplay.textContent = "Please enter a number."
+      } else if (scoreConvNum < 0 || scoreConvNum > 100) {
+        gradeDisplay.textContent = '';
+        validationDisplay.textContent = 'Please enter a number between 0 and 100.'
       }
     })
   </script>
