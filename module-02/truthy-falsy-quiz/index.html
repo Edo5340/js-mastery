@@ -132,6 +132,10 @@
       const emptyStrAnswer = emptyStr ? "Truthy" : "Falsy";
       const falseStrAnswer = falseStr ? "Truthy" : "Falsy";
       let scoreCount = 0;
+      let zeroCounted = false;
+      let zeroStrCounted = false;
+      let emptyStrCounted = false;
+      let falseStrCounted = false;
 
       btnZeroTruthy.addEventListener("click", function () {
         zeroFeedback.textContent =
@@ -165,7 +169,10 @@
             ? "truthy-falsy-quiz__feedback-spot--correct"
             : "truthy-falsy-quiz__feedback-spot--incorrect",
         );
-        scoreCount += zeroAnswer === "Falsy" ? 1 : 0;
+        if (zeroAnswer === 'Falsy' && zeroCounted === false) {
+          scoreCount += 1;
+          zeroCounted = true;
+        }
         scoreDisplay.textContent = `Current score: ${scoreCount}`;
       });
 
@@ -183,7 +190,10 @@
             ? "truthy-falsy-quiz__feedback-spot--correct"
             : "truthy-falsy-quiz__feedback-spot--incorrect",
         );
-        scoreCount += zeroStrAnswer === "Truthy" ? 1 : 0;
+        if (zeroStrAnswer === 'Truthy' && zeroStrCounted === false) {
+          scoreCount += 1;
+          zeroStrCounted = true;
+        }
         scoreDisplay.textContent = `Current score: ${scoreCount}`;
       });
 
@@ -237,7 +247,10 @@
             ? "truthy-falsy-quiz__feedback-spot--correct"
             : "truthy-falsy-quiz__feedback-spot--incorrect",
         );
-        scoreCount += emptyStrAnswer === "Falsy" ? 1 : 0;
+        if (emptyStrAnswer === 'Falsy' && emptyStrCounted === false) {
+          scoreCount += 1;
+          emptyStrCounted = true;
+        }
         scoreDisplay.textContent = `Current score: ${scoreCount}`;
       });
 
@@ -255,7 +268,10 @@
             ? "truthy-falsy-quiz__feedback-spot--correct"
             : "truthy-falsy-quiz__feedback-spot--incorrect",
         );
-        scoreCount += falseStrAnswer === "Truthy" ? 1 : 0;
+        if (falseStrAnswer === 'Truthy' && falseStrCounted === false) {
+          scoreCount += 1;
+          falseStrCounted = true;
+        }
         scoreDisplay.textContent = `Current score: ${scoreCount}`;
       });
 
